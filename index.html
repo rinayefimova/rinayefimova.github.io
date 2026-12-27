@@ -133,7 +133,7 @@ function scrollScene(){
  el.style.opacity=opacity;el.style.visibility=opacity<.001?'hidden':'visible';el.style.transform='scale('+scale+')'
  }
  plane(by('departure'),1-flight,paused?1:1+.36*flight)
- plane(by('sales'),flight*(1-ease((p-1.85)/.15)),1)
+ plane(by('sales'),flight*(1-b),1)
  plane(art,b,paused?1:1+.16*(1-c))
  plane(by('room'),c,1+.22*(1-c))
  document.querySelector('.sky').style.opacity=ease((p-1.85)/.15)*(1-c)
