@@ -32,7 +32,8 @@ html.still{scroll-behavior:auto}.still *{animation:none!important;transition:non
 #journey{height:500svh;position:relative}#top{position:sticky;top:0;min-height:0;background:#f7d39f}
 #top>svg,#top>#campus{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;mask-image:none;transform:none}
 #top>#campus{object-position:70% center}#room{transform-origin:67% 40%}#steppe{transform-origin:65% 60%}#grass{transform-origin:50% 85%}
-#top .sky{z-index:1}nav,.base,.intro,.caption,.stops{z-index:2}nav{position:relative;background:linear-gradient(#fff1cfd9,transparent);text-shadow:0 0 8px #ffedc7}
+#top .sky{z-index:1;animation:skyEnter .65s ease-out both}
+@keyframes skyEnter{from{filter:opacity(0)}to{filter:opacity(1)}}nav,.base,.intro,.caption,.stops{z-index:2}nav{position:relative;background:linear-gradient(#fff1cfd9,transparent);text-shadow:0 0 8px #ffedc7}
 .intro,.caption{position:absolute;top:17%;left:9%;width:44%;pointer-events:none}
 .caption{opacity:0}.caption strong{display:block;font:normal min(5.6vw,10vh)/.98 Georgia;letter-spacing:-.055em;margin:18px 0}.caption p,.intro p{max-width:370px;line-height:1.4}.intro h1{font-size:min(7.3vw,12vh)}.caption:last-of-type{color:white}
 #desk{color:#fff2d1;width:30%;top:20%;left:6%}#desk a{pointer-events:auto;display:inline-block;border-bottom:1px solid;padding:6px 0;margin-right:18px}
@@ -138,9 +139,9 @@ function scrollScene(){
  plane(art,b,paused?1:1+.16*(1-c))
  plane(by('room'),c,1+.22*(1-c))
  const sky=art.querySelector('.sky')
- if(!paused && p>=1.85 && p<2.28){
+ if(!paused && chapter===2 && by('sales').style.visibility==='hidden' && p>1.86 && p<2.27){
    if(!sky)art.append(by('weather').content.cloneNode(true))
-   art.querySelector('.sky').style.opacity=ease((p-1.85)/.15)*(1-ease((p-2.12)/.16))
+   art.querySelector('.sky').style.opacity=ease((p-1.86)/.14)*(1-ease((p-2.08)/.19))
  }else if(sky)sky.remove()
  by('top').classList.toggle('dark',c>.49)
  captions.forEach((el,i)=>{
