@@ -7,7 +7,7 @@ nav,footer,.base{display:flex;align-items:center;justify-content:space-between;p
 
 .portrait{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 65%}.bio h3{margin-bottom:24px}.bio{align-items:start}#connect{display:grid;grid-template-columns:3fr 2fr;gap:8%;align-items:center}#connect img{width:100%;display:block}#connect a{display:inline-block;margin-top:12px}#connect h2{margin-bottom:30px}@media(max-width:700px){#connect{display:flex;flex-direction:column;gap:36px}.portrait{margin-bottom:30px;aspect-ratio:1/1}#connect img{max-width:360px}}
 
-.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.sky{opacity:0;position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
 .cloud{position:absolute;width:30%;top:14%;left:32%;animation:drift 29s infinite alternate ease-in-out;opacity:.48}
 .cloud.second{top:27%;left:78%;width:24%;animation-duration:35s;animation-delay:-18s}
 @keyframes drift{from{translate:-20% 0}to{translate:40% 4%}}
@@ -136,7 +136,7 @@ function scrollScene(){
  plane(by('sales'),flight*(1-ease((p-1.85)/.15)),1)
  plane(art,b,paused?1:1+.16*(1-c))
  plane(by('room'),c,1+.22*(1-c))
- document.querySelector('.sky').style.opacity=flight*(1-c)
+ document.querySelector('.sky').style.opacity=ease((p-1.85)/.15)*(1-c)
  by('top').classList.toggle('dark',c>.49)
  captions.forEach((el,i)=>{
  const diff=position-i,o=1-ease((Math.abs(diff)-.22)/.26)
