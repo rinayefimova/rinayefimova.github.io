@@ -8,12 +8,12 @@ nav,footer,.base{display:flex;align-items:center;justify-content:space-between;p
 .portrait{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 65%}.bio h3{margin-bottom:24px}.bio{align-items:start}#connect{display:grid;grid-template-columns:3fr 2fr;gap:8%;align-items:center}#connect img{width:100%;display:block}#connect a{display:inline-block;margin-top:12px}#connect h2{margin-bottom:30px}@media(max-width:700px){#connect{display:flex;flex-direction:column;gap:36px}.portrait{margin-bottom:30px;aspect-ratio:1/1}#connect img{max-width:360px}}
 
 .sky{opacity:0;position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
-.cloud{position:absolute;width:30%;top:14%;left:32%;animation:drift 29s infinite alternate ease-in-out;opacity:.48}
-.cloud.second{top:27%;left:78%;width:24%;animation-duration:35s;animation-delay:-18s}
-@keyframes drift{from{translate:-20% 0}to{translate:40% 4%}}
-.flock{position:absolute;left:48%;top:23%;width:clamp(80px,10vw,170px);animation:fly 26s linear infinite}
+.cloud{position:absolute;width:30%;top:14%;left:32%;animation:drift 16s infinite alternate ease-in-out;opacity:.79}
+.cloud.second{top:24%;left:73%;width:24%;animation-duration:20s;animation-delay:-4s}
+@keyframes drift{from{translate:-20% 0}to{translate:35% -18%}}
+.flock{position:absolute;left:48%;top:23%;width:clamp(96px,12vw,192px);animation:fly 16s -6.5s linear infinite}
 @keyframes fly{0%{transform:translate(58vw,8vh) scale(.6)}45%{transform:translate(0,-4vh) scale(1)}75%{transform:translate(-35vw,-10vh) scale(.75)}100%{transform:translate(-68vw,-4vh) scale(.5)}}
-.wings{animation:beat 1.2s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+.wings{animation:beat .65s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
 @keyframes beat{to{transform:scaleY(-.6)}}
 .intro>*{animation:appear 1s both cubic-bezier(.2,.65,.25,1)}.intro h1{animation-delay:.15s}.intro p{animation-delay:.42s}
 @keyframes appear{from{opacity:0;transform:translateY(24px)}}
@@ -26,7 +26,7 @@ nav,footer,.base{display:flex;align-items:center;justify-content:space-between;p
 .bio img,#connect img{border:9px solid #fffdf5;box-shadow:0 10px 30px #46280a22;rotate:-2deg;transition:rotate .7s}
 #connect img{rotate:2deg}.bio:hover img,#connect:hover img{rotate:0deg}
 h2{width:fit-content;position:relative}.stroke{position:absolute;top:105%;left:0;width:100%;height:18px;stroke:#e89244;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s .3s}.waiting .stroke{stroke-dashoffset:1}
-@media(max-width:700px){.base{padding-right:65px;letter-spacing:.04em}.round{width:32px;height:32px;margin-right:4px}#motion{right:10px;bottom:14px}.cloud{width:55%;top:12%}.cloud.second{top:36%}.flock{top:15%}}
+@media(max-width:700px){.base{padding-right:65px;letter-spacing:.04em}.round{width:32px;height:32px;margin-right:4px}#motion{right:10px;bottom:14px}.cloud{width:55%;top:12%}.cloud.second{top:28%;width:38%;left:62%}.flock{top:21%}}
 html.still{scroll-behavior:auto}.still *{animation:none!important;transition:none!important}.still #sales i{display:none}.still .sky{visibility:hidden}.still header img{transform:none}.still .waiting{opacity:1;transform:none}.still .stroke{stroke-dashoffset:0}
 
 #journey{height:500svh;position:relative}#top{position:sticky;top:0;min-height:0;background:#f7d39f}
